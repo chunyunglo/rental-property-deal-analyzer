@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Rental Property Deal Analyzer (Section 8 FMR & Cash Flow",
+  "description": "Analyze a rental property deal in seconds. Get monthly cash flow, cap rate, cash-on-cash return, DSCR and a PASS / NEAR-MISS / FAIL verdict against your own criteria, with market rent vs Section 8 FMR scenarios.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "One row per processed input",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

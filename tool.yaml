@@ -1,0 +1,148 @@
+name: rental-property-deal-analyzer
+title: "Rental Property Calculator: Cash Flow & Section 8"
+description: Analyze a rental property deal in seconds. Get monthly cash flow, cap rate, cash-on-cash return, DSCR and a PASS / NEAR-MISS / FAIL verdict against your own criteria, with market rent vs Section 8 FMR scenarios.
+version: '0.1'
+upstream: none
+requirements: []
+input:
+  properties:
+    purchasePrice:
+      title: Purchase price (USD)
+      type: number
+      editor: number
+      description: Purchase price of the property in US dollars.
+      prefill: 150000
+    downPaymentPct:
+      title: Down payment (%)
+      type: number
+      editor: number
+      default: 20
+      description: Down payment as a percent of the purchase price (0-100). Use 100 for an all-cash purchase.
+    interestRatePct:
+      title: Mortgage interest rate (%)
+      type: number
+      editor: number
+      default: 7
+      description: Annual mortgage interest rate in percent. 0 is allowed.
+    loanTermYears:
+      title: Loan term (years)
+      type: integer
+      editor: number
+      default: 30
+      description: Mortgage term in years (1-50).
+    closingCostPct:
+      title: Closing costs (% of price)
+      type: number
+      editor: number
+      default: 3
+      description: Closing costs as a percent of the purchase price, paid in cash.
+    rehabCost:
+      title: Rehab cost (USD)
+      type: number
+      editor: number
+      default: 0
+      description: Up-front renovation cost paid in cash.
+    marketRent:
+      title: Market rent (USD / month)
+      type: number
+      editor: number
+      description: Expected monthly rent from a regular market-rate tenant.
+      prefill: 1500
+    sectionEightFmr:
+      title: Section 8 Fair Market Rent (USD / month)
+      type: number
+      editor: number
+      description: Optional. HUD Fair Market Rent for this unit size and area, which you look up yourself. When given, a second Section 8 scenario is analyzed.
+      prefill: 1650
+    paymentStandardPct:
+      title: Payment standard (% of FMR)
+      type: number
+      editor: number
+      default: 100
+      description: The local housing authority payment standard as a percent of FMR (usually 90-110). Section 8 rent = FMR x this percent.
+    annualPropertyTax:
+      title: Property tax (USD / year)
+      type: number
+      editor: number
+      default: 0
+      description: Annual property tax.
+      prefill: 1800
+    annualInsurance:
+      title: Insurance (USD / year)
+      type: number
+      editor: number
+      default: 0
+      description: Annual landlord insurance.
+      prefill: 900
+    monthlyHoa:
+      title: HOA (USD / month)
+      type: number
+      editor: number
+      default: 0
+      description: Monthly HOA dues.
+    otherMonthlyExpenses:
+      title: Other expenses (USD / month)
+      type: number
+      editor: number
+      default: 0
+      description: Any other fixed monthly operating expense such as utilities paid by the owner.
+    vacancyPct:
+      title: Vacancy (%)
+      type: number
+      editor: number
+      default: 5
+      description: Vacancy allowance as a percent of rent.
+    sectionEightVacancyPct:
+      title: Section 8 vacancy (%)
+      type: number
+      editor: number
+      description: Optional vacancy allowance for the Section 8 scenario. Defaults to the vacancy value above.
+    maintenancePct:
+      title: Maintenance (% of rent)
+      type: number
+      editor: number
+      default: 5
+      description: Maintenance reserve as a percent of gross rent.
+    managementPct:
+      title: Property management (% of collected rent)
+      type: number
+      editor: number
+      default: 8
+      description: Management fee as a percent of collected rent (rent after vacancy).
+    capexPct:
+      title: CapEx reserve (% of rent)
+      type: number
+      editor: number
+      default: 5
+      description: Capital expenditure reserve as a percent of gross rent.
+    minCashOnCashPct:
+      title: Minimum cash-on-cash return (%)
+      type: number
+      editor: number
+      default: 8
+      description: Your target for annual cash-on-cash return.
+    minCapRatePct:
+      title: Minimum cap rate (%)
+      type: number
+      editor: number
+      default: 6
+      description: Your target for cap rate.
+    minDscr:
+      title: Minimum DSCR
+      type: number
+      editor: number
+      default: 1.2
+      description: Minimum debt service coverage ratio. Ignored for all-cash deals.
+    minMonthlyCashFlow:
+      title: Minimum monthly cash flow (USD)
+      type: number
+      editor: number
+      default: 200
+      description: Your target for monthly cash flow after debt service.
+  required: [purchasePrice, marketRent]
+pricing:
+  event: analysis
+  title: Deal analyzed
+  usd: 0.01
+limits:
+  memoryMbytes: 256
