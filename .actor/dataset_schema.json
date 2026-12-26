@@ -1,0 +1,145 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "scenario": {
+        "description": "scenario",
+        "example": "Market rent"
+      },
+      "monthlyRent": {
+        "description": "monthlyRent",
+        "example": 1000
+      },
+      "vacancyPct": {
+        "description": "vacancyPct",
+        "example": 0
+      },
+      "monthlyMortgage": {
+        "description": "monthlyMortgage",
+        "example": 0
+      },
+      "noiMonthly": {
+        "description": "noiMonthly",
+        "example": 850
+      },
+      "monthlyCashFlow": {
+        "description": "monthlyCashFlow",
+        "example": 850
+      },
+      "annualCashFlow": {
+        "description": "annualCashFlow",
+        "example": 10200
+      },
+      "capRatePct": {
+        "description": "capRatePct",
+        "example": 10.2
+      },
+      "cashOnCashPct": {
+        "description": "cashOnCashPct",
+        "example": 10.2
+      },
+      "dscr": {
+        "description": "dscr",
+        "example": null
+      },
+      "rentToPricePct": {
+        "description": "rentToPricePct",
+        "example": 1
+      },
+      "cashInvested": {
+        "description": "cashInvested",
+        "example": 100000
+      },
+      "verdict": {
+        "description": "verdict",
+        "example": "PASS"
+      },
+      "failedCriteria": {
+        "description": "failedCriteria",
+        "example": []
+      },
+      "summary": {
+        "description": "summary",
+        "example": "Market rent: PASS, cash flow $850.00/mo"
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "scenario",
+          "monthlyRent",
+          "vacancyPct",
+          "monthlyMortgage",
+          "noiMonthly",
+          "monthlyCashFlow",
+          "annualCashFlow",
+          "capRatePct",
+          "cashOnCashPct",
+          "dscr",
+          "rentToPricePct",
+          "cashInvested",
+          "verdict",
+          "failedCriteria",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "scenario": {
+            "label": "scenario"
+          },
+          "monthlyRent": {
+            "label": "monthlyRent"
+          },
+          "vacancyPct": {
+            "label": "vacancyPct"
+          },
+          "monthlyMortgage": {
+            "label": "monthlyMortgage"
+          },
+          "noiMonthly": {
+            "label": "noiMonthly"
+          },
+          "monthlyCashFlow": {
+            "label": "monthlyCashFlow"
+          },
+          "annualCashFlow": {
+            "label": "annualCashFlow"
+          },
+          "capRatePct": {
+            "label": "capRatePct"
+          },
+          "cashOnCashPct": {
+            "label": "cashOnCashPct"
+          },
+          "dscr": {
+            "label": "dscr"
+          },
+          "rentToPricePct": {
+            "label": "rentToPricePct"
+          },
+          "cashInvested": {
+            "label": "cashInvested"
+          },
+          "verdict": {
+            "label": "verdict"
+          },
+          "failedCriteria": {
+            "label": "failedCriteria"
+          },
+          "summary": {
+            "label": "summary"
+          }
+        }
+      }
+    }
+  }
+}
